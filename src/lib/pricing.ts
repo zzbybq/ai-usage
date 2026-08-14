@@ -19,7 +19,8 @@ const TABLE: Record<string, ModelPricing> = {
   "claude-3-5-sonnet": { input: 3 / M, output: 15 / M, cacheCreate: 3.75 / M, cacheRead: 0.3 / M },
   "claude-3-7-sonnet": { input: 3 / M, output: 15 / M, cacheCreate: 3.75 / M, cacheRead: 0.3 / M },
   "claude-3-5-haiku": { input: 0.8 / M, output: 4 / M, cacheCreate: 1 / M, cacheRead: 0.08 / M },
-  "deepseek-v4-pro": { input: 0.27 / M, output: 1.1 / M, cacheCreate: 0.27 / M, cacheRead: 0.07 / M },
+  "deepseek-v4-pro": { input: 0.435 / M, output: 0.87 / M, cacheCreate: 0.435 / M, cacheRead: 0.003625 / M },
+  "deepseek-v4-flash": { input: 0.14 / M, output: 0.28 / M, cacheCreate: 0.14 / M, cacheRead: 0.0028 / M },
   "gpt-5": { input: 1.25 / M, output: 10 / M, cacheRead: 0.125 / M },
   "gpt-5-mini": { input: 0.25 / M, output: 2 / M, cacheRead: 0.025 / M },
   "gpt-5-nano": { input: 0.05 / M, output: 0.4 / M, cacheRead: 0.005 / M },
@@ -47,6 +48,8 @@ function resolve(model: string): ModelPricing {
   if (key.includes("haiku")) return TABLE["claude-haiku-4-5"];
   if (key.includes("gpt-5") || key.includes("codex")) return TABLE["gpt-5"];
   if (key.includes("glm")) return TABLE["glm-5.2"];
+  if (key.includes("deepseek-v4-flash") || key.includes("v4-flash")) return TABLE["deepseek-v4-flash"];
+  if (key.includes("deepseek")) return TABLE["deepseek-v4-pro"];
   return FALLBACK;
 }
 
