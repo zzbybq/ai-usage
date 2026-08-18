@@ -10,6 +10,7 @@ import { readOpenCodeUsage } from "./sources/opencode";
 import { readClineUsage } from "./sources/cline";
 import { readGrokUsage } from "./sources/grok";
 import { readDshUsage } from "./sources/dsh";
+import { piSessionsDir, readPiUsage } from "./sources/pi";
 import { SOURCES, type SourceId, type SourceMeta, type UsageEvent } from "./types";
 
 export type SourceReadResult = {
@@ -37,6 +38,7 @@ const READERS: Record<SourceId, SourceDefinition["read"]> = {
   cline: async (sinceDate) => ({ events: await readClineUsage(sinceDate) }),
   grok: async (sinceDate) => ({ events: await readGrokUsage(sinceDate) }),
   dsh: async (sinceDate) => ({ events: await readDshUsage(sinceDate) }),
+  pi: async (sinceDate) => ({ events: await readPiUsage(sinceDate) }),
 };
 
 const DETECT_PATHS: Record<SourceId, string[]> = {
@@ -65,6 +67,7 @@ const DETECT_PATHS: Record<SourceId, string[]> = {
       ? process.env.DSH_HOME.trim()
       : path.join(home, ".dsh"), "sessions"),
   ],
+  pi: [piSessionsDir()],
 };
 
 export const SOURCE_REGISTRY: SourceDefinition[] = SOURCES.map((source) => ({

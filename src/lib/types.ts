@@ -8,6 +8,7 @@ export const SOURCES = [
   { id: "cline", label: "Cline", shortLabel: "Cline", accent: "#f43f5e", accentEnd: "#fda4af" },
   { id: "grok", label: "Grok", shortLabel: "Grok", accent: "#94a3b8", accentEnd: "#cbd5e1" },
   { id: "dsh", label: "DeepSeek Harness", shortLabel: "DSH", accent: "#4f6ef7", accentEnd: "#8da4ff" },
+  { id: "pi", label: "Pi", shortLabel: "Pi", accent: "#6366f1", accentEnd: "#a5b4fc" },
 ] as const;
 
 export type SourceId = (typeof SOURCES)[number]["id"];
